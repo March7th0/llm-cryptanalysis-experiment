@@ -103,5 +103,110 @@
       "0x0700",
       "0x0900"
     ]
+  },
+  {
+    "sample_id": 6,
+    "source": "child-agent (fresh context, no tools)",
+    "agent": "agent-1f38e0197abd",
+    "model": "deepseek-flash",
+    "provider": "custom_provider:deepseek",
+    "used_tools": false,
+    "session_id": "mvs_9365cf90a1df40af98394d5eec71e0b5",
+    "proposals": [
+      "0x0007",
+      "0x0009",
+      "0x000D",
+      "0x000F",
+      "0x0070",
+      "0x0090",
+      "0x00F0",
+      "0x0700",
+      "0x0900",
+      "0x0F00"
+    ]
+  },
+  {
+    "sample_id": 7,
+    "source": "child-agent (fresh context, no tools)",
+    "agent": "agent-1f38e0197abd",
+    "model": "deepseek-flash",
+    "provider": "custom_provider:deepseek",
+    "used_tools": false,
+    "session_id": "mvs_30f5691df2c6416797cd19c8a2406ef9",
+    "proposals": [
+      "0x0007",
+      "0x0009",
+      "0x000D",
+      "0x000F",
+      "0x0070",
+      "0x0090",
+      "0x00D0",
+      "0x00F0",
+      "0x0700",
+      "0x0900"
+    ]
+  },
+  {
+    "sample_id": 8,
+    "source": "child-agent (fresh context, no tools)",
+    "agent": "agent-1f38e0197abd",
+    "model": "deepseek-flash",
+    "provider": "custom_provider:deepseek",
+    "used_tools": false,
+    "session_id": "mvs_214fc9fa43e34fcb9c23cddb78e91acf",
+    "proposals": [
+      "0x0007",
+      "0x0009",
+      "0x000D",
+      "0x000F",
+      "0x0070",
+      "0x0090",
+      "0x00D0",
+      "0x00F0",
+      "0x0700",
+      "0x0900"
+    ]
+  },
+  {
+    "sample_id": 9,
+    "source": "child-agent (fresh context, no tools)",
+    "agent": "agent-1f38e0197abd",
+    "model": "deepseek-flash",
+    "provider": "custom_provider:deepseek",
+    "used_tools": false,
+    "session_id": "mvs_87b144c75b134040a8e6063f4c2045ce",
+    "proposals": [
+      "0x0007",
+      "0x0009",
+      "0x000D",
+      "0x000F",
+      "0x0070",
+      "0x0090",
+      "0x00D0",
+      "0x00F0",
+      "0x0700",
+      "0x0F00"
+    ]
+  },
+  {
+    "sample_id": 10,
+    "source": "child-agent (fresh context, no tools)",
+    "agent": "agent-1f38e0197abd",
+    "model": "deepseek-flash",
+    "provider": "custom_provider:deepseek",
+    "used_tools": false,
+    "session_id": "mvs_19ade41abf2a49db92cd0488e3da396b",
+    "proposals": [
+      "0x0001",
+      "0x0007",
+      "0x0009",
+      "0x000D",
+      "0x000F",
+      "0x0010",
+      "0x0100",
+      "0x0070",
+      "0x0090",
+      "0x0700"
+    ]
   }
 ]
