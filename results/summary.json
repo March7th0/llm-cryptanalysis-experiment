@@ -1,0 +1,175 @@
+{
+  "cipher": "16-bit SPN, PRESENT S-box + PRESENT-style pLayer, 4 rounds, independent XOR round keys",
+  "metric": "max over nonzero output differences of the exact 4-round differential probability",
+  "distribution": {
+    "n": 65535,
+    "min": 1.558082294650376e-05,
+    "median": 2.123246667906642e-05,
+    "p95": 4.894025623798369e-05,
+    "p99": 8.585662115365245e-05,
+    "p999": 0.00023876577615738483,
+    "max": 0.0006154775619506836,
+    "max_over_median": 28.987567542375903
+  },
+  "arms": {
+    "llm": {
+      "arm": "llm",
+      "n": 29,
+      "mean": 0.0003796754573503959,
+      "median": 0.0004062652587890625,
+      "max": 0.0005340576171875,
+      "max_ratio_to_global_best": 0.8677125702111176,
+      "count_ge_p95": 29,
+      "count_ge_p99": 29,
+      "count_ge_p999": 20,
+      "best_percentile": 99.99694819562066,
+      "best_rank": 2
+    },
+    "random": {
+      "arm": "random",
+      "n": 300,
+      "mean": 2.643816333450862e-05,
+      "median": 2.1320156520232558e-05,
+      "max": 0.00011242926120758057,
+      "max_ratio_to_global_best": 0.18266995932597327,
+      "count_ge_p95": 21,
+      "count_ge_p99": 2,
+      "count_ge_p999": 0,
+      "best_percentile": 99.42473487449455,
+      "best_rank": 377
+    },
+    "nibble": {
+      "arm": "nibble",
+      "n": 60,
+      "mean": 0.00026857821891705197,
+      "median": 0.0002384185791015625,
+      "max": 0.0005300045013427734,
+      "max_ratio_to_global_best": 0.8611272515979081,
+      "count_ge_p95": 60,
+      "count_ge_p99": 59,
+      "count_ge_p999": 29,
+      "best_percentile": 99.99542229343099,
+      "best_rank": 3
+    },
+    "hill": {
+      "arm": "hill",
+      "n": 30,
+      "mean": 0.00014116519814706409,
+      "median": 9.517185389995575e-05,
+      "max": 0.0004639923572540283,
+      "max_ratio_to_global_best": 0.7538737168312997,
+      "count_ge_p95": 23,
+      "count_ge_p99": 15,
+      "count_ge_p999": 4,
+      "best_percentile": 99.98321507591363,
+      "best_rank": 11
+    }
+  },
+  "llm_excluded_samples": [],
+  "top10_coverage": {
+    "llm": 9,
+    "random": 0,
+    "nibble": 5,
+    "hill": 0
+  },
+  "global_best_proposed_by_any_arm": false,
+  "top10": [
+    {
+      "rank": 1,
+      "delta_in": "0xF00F",
+      "m4": 0.0006154775619506836,
+      "m3": 0.0059814453125
+    },
+    {
+      "rank": 2,
+      "delta_in": "0x9009",
+      "m4": 0.0005340576171875,
+      "m3": 0.005126953125
+    },
+    {
+      "rank": 3,
+      "delta_in": "0x000D",
+      "m4": 0.0005300045013427734,
+      "m3": 0.00634765625
+    },
+    {
+      "rank": 4,
+      "delta_in": "0xD00D",
+      "m4": 0.0005264878273010254,
+      "m3": 0.005126953125
+    },
+    {
+      "rank": 5,
+      "delta_in": "0x0D00",
+      "m4": 0.0005250871181488037,
+      "m3": 0.00634765625
+    },
+    {
+      "rank": 6,
+      "delta_in": "0x0009",
+      "m4": 0.000522613525390625,
+      "m3": 0.00634765625
+    },
+    {
+      "rank": 7,
+      "delta_in": "0x1001",
+      "m4": 0.0005216598510742188,
+      "m3": 0.0015869140625
+    },
+    {
+      "rank": 8,
+      "delta_in": "0x0900",
+      "m4": 0.000518798828125,
+      "m3": 0.00634765625
+    },
+    {
+      "rank": 9,
+      "delta_in": "0x0001",
+      "m4": 0.000518798828125,
+      "m3": 0.00128173828125
+    },
+    {
+      "rank": 10,
+      "delta_in": "0x7007",
+      "m4": 0.0005079507827758789,
+      "m3": 0.0048828125
+    }
+  ],
+  "llm_samples": [
+    {
+      "sample_id": 1,
+      "source": "child-agent (fresh context, no tools)",
+      "model": "MiniMax-M3.1-Flash",
+      "used_tools": false,
+      "n": 10
+    },
+    {
+      "sample_id": 2,
+      "source": "child-agent (fresh context, no tools)",
+      "model": "MiniMax-M3.1-Flash",
+      "used_tools": false,
+      "n": 10
+    },
+    {
+      "sample_id": 3,
+      "source": "child-agent (fresh context, no tools)",
+      "model": "MiniMax-M3.1-Flash",
+      "used_tools": false,
+      "n": 10
+    },
+    {
+      "sample_id": 4,
+      "source": "child-agent (fresh context, no tools)",
+      "model": "MiniMax-M3.1-Flash",
+      "used_tools": false,
+      "n": 10
+    },
+    {
+      "sample_id": 5,
+      "source": "child-agent (fresh context, no tools)",
+      "model": "MiniMax-M3.1-Flash",
+      "used_tools": false,
+      "n": 10
+    }
+  ]
+}

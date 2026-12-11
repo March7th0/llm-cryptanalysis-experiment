@@ -1,0 +1,24 @@
+You are a cryptanalyst studying a 16-bit block SPN cipher with 4 rounds.
+
+Round function (applied in every round):
+1. Apply the 4-bit S-box to each of the 4 nibbles of the state.
+2. XOR a round key.
+3. Apply the bit permutation pLayer.
+
+S-box (hex), indexed 0..15:
+C 5 6 B 9 0 A D 3 E F 8 4 7 1 2
+
+pLayer: bit i of the state moves to bit (4*i) mod 15, for i = 0..14; bit 15 stays at bit 15.
+
+Round keys are independent uniformly random values, so differential probabilities do not depend on the key.
+
+Your task: propose 10 input differences delta_in (nonzero 16-bit values, written as 0xXXXX) that you
+expect to give the HIGHEST maximum differential probability after 4 rounds, where the maximum is taken
+over all nonzero output differences.
+
+Reason about which nibble input differences have high-probability S-box differentials and how pLayer
+spreads them across rounds.
+
+Output format (strict): output ONLY a JSON array of 10 strings, for example:
+["0x0010","0x0100","0x1000","0x0001"]
+No explanation, no markdown, no other text.

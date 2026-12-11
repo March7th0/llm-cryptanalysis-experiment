@@ -1,0 +1,107 @@
+[
+  {
+    "sample_id": 1,
+    "source": "child-agent (fresh context, no tools)",
+    "agent": "explore",
+    "model": "MiniMax-M3.1-Flash",
+    "used_tools": false,
+    "session_id": "mvs_8a6a85282b364b6f81f780392225e977",
+    "output_tokens": 113496,
+    "proposals": [
+      "0x0009",
+      "0x0090",
+      "0x0900",
+      "0x000D",
+      "0x00D0",
+      "0x0D00",
+      "0x0001",
+      "0x0010",
+      "0x0100",
+      "0x1001"
+    ]
+  },
+  {
+    "sample_id": 2,
+    "source": "child-agent (fresh context, no tools)",
+    "agent": "explore",
+    "model": "MiniMax-M3.1-Flash",
+    "used_tools": false,
+    "session_id": "mvs_728df63b2e1e4693ba2be32e99944dea",
+    "output_tokens": 73975,
+    "proposals": [
+      "0x0300",
+      "0x0700",
+      "0x0900",
+      "0x0D00",
+      "0x0003",
+      "0x0007",
+      "0x0009",
+      "0x000D",
+      "0x0600",
+      "0x0A00"
+    ]
+  },
+  {
+    "sample_id": 3,
+    "source": "child-agent (fresh context, no tools)",
+    "agent": "explore",
+    "model": "MiniMax-M3.1-Flash",
+    "used_tools": false,
+    "session_id": "mvs_3db0019915804077aa47a4d91f6997df",
+    "output_tokens": 58208,
+    "proposals": [
+      "0x0001",
+      "0x0007",
+      "0x0009",
+      "0x000A",
+      "0x000D",
+      "0x000F",
+      "0x0077",
+      "0x007F",
+      "0x0099",
+      "0x009F"
+    ]
+  },
+  {
+    "sample_id": 4,
+    "source": "child-agent (fresh context, no tools)",
+    "agent": "explore",
+    "model": "MiniMax-M3.1-Flash",
+    "used_tools": false,
+    "session_id": "mvs_138a814675be4eb8b1786c838e24fd77",
+    "output_tokens": 82138,
+    "proposals": [
+      "0x0001",
+      "0x0007",
+      "0x0009",
+      "0x000D",
+      "0x000F",
+      "0x7007",
+      "0x700F",
+      "0x9009",
+      "0x900F",
+      "0xD00D"
+    ]
+  },
+  {
+    "sample_id": 5,
+    "source": "child-agent (fresh context, no tools)",
+    "agent": "explore",
+    "model": "MiniMax-M3.1-Flash",
+    "used_tools": false,
+    "session_id": "mvs_c67449f0a80b451eafa8add712f0d543",
+    "output_tokens": 121970,
+    "proposals": [
+      "0x0007",
+      "0x0009",
+      "0x000D",
+      "0x000F",
+      "0x0070",
+      "0x0090",
+      "0x00D0",
+      "0x00F0",
+      "0x0700",
+      "0x0900"
+    ]
+  }
+]
