@@ -140,7 +140,18 @@ python src/analyze.py           # 汇总各臂，写出 results/summary.json 与
 - deepseek 臂的日志只记录 `totalTokens`，没有 `output_tokens`，因此这 5 个样本不填 `output_tokens`
 - 直连模型 API 的路径（`src/llm_arm.py`、`src/probe_llm.py`、`prompts/attack_param_prompt.txt`）因本机没有可用 API token 返回 401，**未产生任何数据**
 
-## 7. 局限与说明
+## 7. 方法论（Human-in-the-loop）
+
+本实验由人类研究者编排、AI 编程代理实现，分四段：
+
+1. **需求拆解**：人类研究者阅读公开规格，确定实验对象（16 位 SPN、4 轮）、度量（4 轮后所有非零输出差分的精确差分概率的最大值）与对照口径（完整穷举 65535 个非零输入差分作为真值）。
+2. **生成**：AI 编程代理（MiniMax Code）实现精确差分引擎、穷举表与两臂采样流程；提示词与采样核验见 §6。
+3. **交叉验证**：引擎自检（1/2/3/4 轮分布归一、1 轮与 20 万对经验枚举对照）、随机 500 个差分重算与 `results/dp_table.npz` 逐项一致、10 个子会话 `tool_use` 块数均为 0（见 §5、§6）。
+4. **判定**：人类研究者按口径判定是否验收，并决定发布。
+
+模型以子会话日志为准：M3.1 臂 `model=MiniMax-M3.1-Flash`、deepseek 臂 `model=deepseek-flash`（日志无版本号）。已观测到的失败模式（deepseek 臂 100% 单 nibble、被单 nibble 启发式天花板封顶；两臂均未提出全局最优 `0xF00F`；deepseek 臂方差接近 0、无法做显著性检验）见 §4.5 与「局限与说明」，均为实测数据。
+
+## 8. 局限与说明
 
 - 玩具密码：16 位分组、4 轮，结论不能外推到真实密码
 - LLM 臂样本量小：每臂 5 个样本
@@ -150,7 +161,7 @@ python src/analyze.py           # 汇总各臂，写出 results/summary.json 与
 - 「命中前 10」这类口径依赖完整穷举表，因此只在这种玩具规模上可判定
 - 本仓库代码由 AI 辅助生成（MiniMax Code）
 
-## 8. 目录
+## 9. 目录
 
 ```
 src/spn.py                        16 位 SPN 的 S-box 层 / pLayer / 加密（自检与标定用）
@@ -169,6 +180,6 @@ results/top200_m4.csv             穷举前 200 名
 results/summary.json / summary.md 各臂汇总
 ```
 
-## 9. 许可
+## 10. 许可
 
 MIT，见 `LICENSE`。
