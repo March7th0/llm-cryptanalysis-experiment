@@ -138,7 +138,7 @@ python src/analyze.py           # 汇总各臂，写出 results/summary.json 与
   - deepseek 臂：日志中 `model=deepseek-flash`、`provider=custom_provider:deepseek`（日志里没有版本号，因此本仓库只写 `deepseek-flash`）
 - 每个样本的会话 id 记录在 `results/llm_proposals.json`；`analyze.py` 会自动剔除任何标记为 `used_tools: true` 的样本（本次剔除 0 个）
 - deepseek 臂的日志只记录 `totalTokens`，没有 `output_tokens`，因此这 5 个样本不填 `output_tokens`
-- 直连模型 API 的路径（`src/llm_arm.py`、`src/probe_llm.py`、`prompts/attack_param_prompt.txt`）因本机没有可用 API token 返回 401，**未产生任何数据**
+- 本实验全部 LLM 样本均经由受控子会话（无工具调用）采集；早期未生效的直连 API 试探脚本已从仓库清理
 
 ## 7. 方法论（Human-in-the-loop）
 
@@ -170,10 +170,7 @@ src/selftest_engine.py            引擎自检
 src/calibrate.py                  采样法信号强度标定
 src/build_table.py                穷举 65535 个非零输入差分 -> results/dp_table.npz
 src/analyze.py                    各臂汇总 + 单样本口径 + 二元判定 + 重复样本检测 -> results/summary.json / summary.md
-src/llm_arm.py                    直连模型 API 的 LLM 臂（未产生数据）
-src/probe_llm.py                  直连链路探针（未产生数据）
 prompts/subagent_prompt.txt       实际发给子代理的提示词
-prompts/attack_param_prompt.txt   直连 API 路径的提示词（未产生数据）
 results/llm_proposals.json        10 个样本的原始提议与来源
 results/dp_table.npz              65535 个非零输入差分的 3 / 4 轮最大精确差分概率
 results/top200_m4.csv             穷举前 200 名
