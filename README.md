@@ -146,7 +146,7 @@ python src/analyze.py           # 汇总各臂，写出 results/summary.json 与
 
 1. **需求拆解**：人类研究者阅读公开规格，确定实验对象（16 位 SPN、4 轮）、度量（4 轮后所有非零输出差分的精确差分概率的最大值）与对照口径（完整穷举 65535 个非零输入差分作为真值）。
 2. **生成**：AI 编程代理（MiniMax Code）实现精确差分引擎、穷举表与两臂采样流程；提示词与采样核验见 §6。
-3. **交叉验证与后续审计**：引擎自检（1/2/3/4 轮分布归一、1 轮与 20 万对经验枚举对照）、随机 500 个差分重算与 `results/dp_table.npz` 逐项一致、10 个子会话 `tool_use` 块数均为 0（见 §5、§6）；后续独立审计、未生效直连 API 死脚本清理及 GitHub Actions CI 由 Antigravity 完成。
+3. **交叉验证与后续审计**：引擎自检（1/2/3/4 轮分布归一、1 轮与 20 万对经验枚举对照）、随机 500 个差分重算与 `results/dp_table.npz` 逐项一致、10 个子会话 `tool_use` 块数均为 0（见 §5、§6）；后续独立审计、未生效直连 API 死脚本清理及 GitHub Actions CI 由 Antigravity（Gemini Neon）完成。
 4. **判定**：人类研究者按口径判定是否验收，并决定发布。
 
 模型以子会话日志为准：M3.1 臂 `model=MiniMax-M3.1-Flash`、deepseek 臂 `model=deepseek-flash`（日志无版本号）。已观测到的失败模式（deepseek 臂 100% 单 nibble、被单 nibble 启发式天花板封顶；两臂均未提出全局最优 `0xF00F`；deepseek 臂方差接近 0、无法做显著性检验）见 §4.5 与「局限与说明」，均为实测数据。
@@ -159,7 +159,7 @@ python src/analyze.py           # 汇总各臂，写出 results/summary.json 与
 - 两个臂的最佳值差距很小（#2 vs #3，86.8% vs 86.1%）：在这个规模上，掌握 S-box 的 DDT 结构比长链推理更关键
 - 全局最优 `0xF00F` 未被任何一臂提出
 - 「命中前 10」这类口径依赖完整穷举表，因此只在这种玩具规模上可判定
-- 本仓库初版代码由 MiniMax Code 辅助生成，后续独立审计、死代码清理与 CI 补充由 Antigravity 完成
+- 本仓库初版代码由 MiniMax Code 辅助生成，后续独立审计、死代码清理与 CI 补充由 Antigravity（Gemini Neon）完成
 
 ## 9. 目录
 
