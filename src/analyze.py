@@ -136,7 +136,7 @@ def exact_permutation_test(a, b):
     }
 
 
-order = np.argsort(-dist) + 1  # 非零差分下标，按 m4 降序
+order = np.argsort(-dist, kind="stable") + 1  # 非零差分下标，按 m4 降序（稳定排序固定并列次序）
 top10 = [
     {"rank": i + 1, "delta_in": "0x%04X" % int(idx), "m4": float(m4[int(idx)]),
      "m3": float(m3[int(idx)]), "active_nibbles": active_nibbles(int(idx))}

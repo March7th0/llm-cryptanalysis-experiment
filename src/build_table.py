@@ -28,7 +28,7 @@ for d in range(1, n):
 
 np.savez(os.path.join(OUT, "dp_table.npz"), m3=m3, m4=m4)
 
-order = np.argsort(-m4)
+order = np.argsort(-m4, kind="stable")
 with open(os.path.join(OUT, "top200_m4.csv"), "w", encoding="utf-8") as f:
     f.write("rank,delta_in,m4,m3\n")
     for rank, idx in enumerate(order[:200], start=1):
