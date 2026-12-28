@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install numpy
+        run: pip install numpy
+      - name: Run exact differential engine self-test
+        run: python src/selftest_engine.py
+      - name: Re-run aggregation and verify results consistency
+        run: |
+          python src/analyze.py
+          git diff --exit-code results/summary.md results/summary.json
